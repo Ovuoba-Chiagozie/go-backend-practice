@@ -23,12 +23,31 @@ func TestArea(t *testing.T) {
 	}
 	t.Run("rectangles", func(t *testing.T) {
 		rectangle := Rectangle{12, 6}
-		checkArea(t,rectangle,36.0)
+		checkArea(t, rectangle, 36.0)
 
 	})
 
 	t.Run("circles", func(t *testing.T) {
 		circle := Circle{10}
-		checkArea(t,circle,314.1592653589793)
+		checkArea(t, circle, 314.1592653589793)
 	})
+}
+
+func TestArea1(t *testing.T) {
+	testArea := []struct {
+		shape Shape
+		want  float64
+	}{
+		{Rectangle{12, 6}, 36.0},
+		{Circle{10}, 314.1592653589793},
+		{Triangle{64,20},640.0},
+	}
+
+	for _, tt := range testArea {
+		got := tt.shape.Area()
+
+		if got != tt.want {
+			t.Errorf("got %2.f, want %2.f", got, tt.want)
+		}
+	}
 }
