@@ -1,8 +1,5 @@
 package main
 
-import (
-	"fmt"
-)
 
 const (
 	spanish = "Spanish"
@@ -36,7 +33,3 @@ func addGreetingPrefix(language string) (prefix string) {
 	return
 }
 
-func main() {
-
-	fmt.Println(Hello("World", spanish))
-}
