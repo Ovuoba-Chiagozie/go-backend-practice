@@ -3,7 +3,11 @@ package main
 import (
 	"errors"
 	"fmt"
+	"log"
+	"net/http"
+	"os"
 
+	"rendria.com/hello/dependency"
 	"rendria.com/hello/fintech"
 )
 
@@ -16,4 +20,7 @@ func main() {
 			fmt.Printf("The error %s, was actually wrapped in %s after all", err, ErrInsuffienctFunds)
 		}
 	}
+	dependency.Greet(os.Stdout,"Chiagozie")
+
+	log.Fatal(http.ListenAndServe(":5001", http.HandlerFunc(dependency.MyGreeterHandler)))
 }
