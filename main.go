@@ -7,12 +7,18 @@ import (
 	"net/http"
 	"os"
 
+	"rendria.com/hello/countdown"
 	"rendria.com/hello/dependency"
 	"rendria.com/hello/fintech"
 )
 
 func main() {
-	wallet := fintech.NewWallet(fintech.Bitcoin(1000))
+	// Dependency()
+	countdown.Countdown(os.Stdout,&countdown.DefaultSleeper{})
+}
+
+func Dependency() {
+wallet := fintech.NewWallet(fintech.Bitcoin(1000))
 	err := fintech.ProcessWithdrawal(wallet, "acc-123", fintech.Bitcoin(10000))
 
 	if err != nil {
